@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UN CRISIS PROTOCOL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+--gold: #D4A843;
+--gold-light: #F2C96A;
+-un-blue: #3DDC97;
+-un-dark: #1A6644;
+-cream: #EDE8D6;
+-dark: #0C1008;
+-darker: #080C06;
+-panel: #101A0C;
+-red: #E85D34;
+-green: #3DDC97;
+-orange: #E8A020;
+-marble: #1A2214;
+-border: rgba(61,220,151,0.35);
+-glow: 0 0 20px rgba(61,220,151,0.25);
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+background: #060C05;
+font-family: 'Rajdhani', sans-serif;
+color: var(-cream);
+overflow: hidden;
+width: 100vw; height: 100vh;
+cursor: none;
+}
+
+/* Custom cursor */
+#cursor {
+position: fixed; z-index: 9999; pointer-events: none;
+width: 20px; height: 20px;
+transform: translate(-50%,-50%);
+transition: transform 0.1s;
+}
+#cursor::before {
+content: '+';
+font-size: 22px;
+color: #3DDC97;
+position: absolute;
+top: -11px; left: -11px;
+text-shadow: 0 0 8px #3DDC97;
+}
+
+/* ── SCREENS ── */
+.screen {
+position: fixed; inset: 0; z-index: 10;
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+padding: 20px;
+}
+.screen.off { display: none !important; }
+
+/* ── INTRO SCREEN ── */
+#intro {
+background: radial-gradient(ellipse at 50% 30%, #0D1F0A 0%, #060C05 70%);
+gap: 0;
+}
+.intro-bg {
+position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.globe-ring {
+position: absolute; top: 50%; left: 50%;
+width: 600px; height: 600px;
+margin: -300px 0 0 -300px;
+border-radius: 50%;
+border: 1px solid rgba(61,220,151,0.12);
+animation: ring-spin 20s linear infinite;
+}
+.globe-ring:nth-child(2) { width: 800px; height: 800px; margin: -400px 0 0 -400px; animation-duration: 35s; animation-direction: reverse; border-color: rgba(212,168,67,0.08); }
+.globe-ring:nth-child(3) { width: 400px; height: 400px; margin: -200px 0 0 -200px; animation-duration: 12s; border-color: rgba(61,220,151,0.06); }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+
+.intro-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+
+.agency-tag {
+font-family: 'Share Tech Mono', monospace;
+font-size: 11px; letter-spacing: 6px;
+color: #3DDC97; opacity: 0.8;
+text-transform: uppercase;
+animation: fade-in 1s ease both;
+}
+.main-title {
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(32px, 6vw, 72px);
+font-weight: 900;
+color: var(-cream);
+text-align: center;
+letter-spacing: 4px;
+text-shadow: 0 0 60px rgba(61,220,151,0.35), 0 0 120px rgba(212,168,67,0.2);
+animation: fade-in 1s ease .3s both;
+}
+.subtitle {
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(10px, 2vw, 16px);
+color: #3DDC97;
+letter-spacing: 8px;
+text-align: center;
+animation: fade-in 1s ease .6s both;
+}
+@keyframes fade-in { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+.divider {
+width: 300px; height: 1px;
+background: linear-gradient(90deg, transparent, #3DDC97, transparent);
+animation: fade-in 1s ease .9s both;
+}
+
+.mission-brief {
+background: rgba(13,16,32,0.8);
+border: 1px solid var(-border);
+padding: 20px 28px;
+max-width: 580px; width: 100%;
+font-size: clamp(10px, 1.6vw, 13px);
+line-height: 2;
+color: rgba(245,240,232,0.8);
+box-shadow: var(-glow), inset 0 0 40px rgba(0,0,0,0.5);
+animation: fade-in 1s ease 1.2s both;
+}
+.mission-brief h3 {
+font-family: 'Orbitron', sans-serif;
+font-size: 11px; letter-spacing: 4px;
+color: var(-gold); margin-bottom: 12px;
+}
+.mb-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 4px; }
+.mb-icon { color: var(-gold); min-width: 20px; }
+
+.stat-row {
+display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+animation: fade-in 1s ease 1.5s both;
+}
+.stat-chip {
+background: rgba(61,220,151,0.08);
+border: 1px solid rgba(61,220,151,0.3);
+padding: 8px 16px;
+font-family: 'Share Tech Mono', monospace;
+font-size: 10px; color: var(-un-blue); letter-spacing: 2px;
+letter-spacing: 2px;
+}
+
+.btn-primary {
+background: transparent;
+border: 2px solid var(-un-blue);
+color: var(-cream);
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(11px, 1.8vw, 14px);
+letter-spacing: 4px;
+padding: 16px 48px;
+cursor: pointer;
+position: relative; overflow: hidden;
+transition: all 0.3s;
+box-shadow: 0 0 20px rgba(61,220,151,0.25);
+animation: fade-in 1s ease 1.8s both;
+}
+.btn-primary::before {
+content: '';
+position: absolute; inset: 0;
+background: var(-un-blue);
+transform: translateX(-101%);
+transition: transform 0.3s;
+z-index: -1;
+}
+.btn-primary:hover { color: #060C05; box-shadow: 0 0 40px rgba(61,220,151,0.5); }
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary:active { transform: scale(0.97); }
+
+/* ── GAME CANVAS ── */
+#gameCanvas {
+position: fixed; inset: 0; z-index: 5;
+display: none;
+}
+
+/* ── HUD ── */
+#hud {
+position: fixed; inset: 0; z-index: 20;
+pointer-events: none;
+display: none;
+}
+.hud-top {
+position: absolute; top: 0; left: 0; right: 0;
+display: flex; justify-content: space-between; align-items: flex-start;
+padding: 12px 16px;
+background: linear-gradient(180deg, rgba(6,12,5,0.92) 0%, transparent 100%);
+border-bottom: 1px solid rgba(61,220,151,0.2);
+}
+.hud-panel {
+background: rgba(10,20,8,0.9);
+border: 1px solid var(-border);
+padding: 8px 14px;
+backdrop-filter: blur(4px);
+}
+.hud-label {
+font-family: 'Share Tech Mono', monospace;
+font-size: 8px; letter-spacing: 3px;
+color: #3DDC97; opacity: 0.8;
+text-transform: uppercase;
+}
+.hud-val {
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(12px, 2vw, 18px);
+color: #EDE8D6;
+}
+.hud-val.green { color: var(-green); text-shadow: 0 0 10px var(-green); }
+.hud-val.red { color: var(-red); text-shadow: 0 0 10px var(-red); }
+
+.health-bar-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 120px; }
+.health-bar {
+height: 6px; background: rgba(255,255,255,0.1);
+border: 1px solid rgba(201,168,76,0.2);
+position: relative; overflow: hidden;
+}
+.health-fill {
+height: 100%; background: linear-gradient(90deg, #3DDC97, #28B078);
+transition: width 0.3s, background 0.5s;
+box-shadow: 0 0 8px var(-green);
+}
+.health-fill.mid { background: linear-gradient(90deg, var(-orange), #ff6600); box-shadow: 0 0 8px var(-orange); }
+.health-fill.low { background: linear-gradient(90deg, var(-red), #cc0022); box-shadow: 0 0 8px var(-red); animation: health-pulse 0.5s infinite; }
+@keyframes health-pulse { 50% { opacity: 0.5; } }
+
+.minimap-wrap {
+position: absolute; top: 80px; right: 16px;
+pointer-events: none;
+}
+.minimap {
+width: 120px; height: 90px;
+background: rgba(13,16,32,0.9);
+border: 1px solid var(-border);
+position: relative; overflow: hidden;
+}
+.minimap-label {
+font-family: 'Share Tech Mono', monospace;
+font-size: 7px; letter-spacing: 2px;
+color: var(-gold); opacity: 0.6;
+text-align: center; margin-top: 4px;
+}
+
+.hud-bottom {
+position: absolute; bottom: 0; left: 0; right: 0;
+display: flex; justify-content: space-between; align-items: flex-end;
+padding: 10px 16px;
+background: linear-gradient(0deg, rgba(6,12,5,0.92) 0%, transparent 100%);
+}
+.objective-panel {
+background: rgba(10,20,8,0.9);
+border: 1px solid var(-border);
+border-left: 3px solid var(-un-blue);
+padding: 8px 14px;
+max-width: 300px;
+}
+.obj-label { font-family: 'Share Tech Mono', monospace; font-size: 7px; letter-spacing: 3px; color: #3DDC97; opacity: 0.7; }
+.obj-text { font-size: 11px; color: var(-cream); margin-top: 2px; }
+
+.combo-panel {
+background: rgba(10,20,8,0.9);
+border: 1px solid rgba(61,220,151,0.3);
+padding: 8px 14px; text-align: right;
+transition: all 0.3s;
+}
+.combo-panel.active { border-color: #3DDC97; box-shadow: 0 0 20px rgba(61,220,151,0.3); }
+.combo-num {
+font-family: 'Orbitron', sans-serif;
+font-size: 20px; color: #3DDC97;
+text-shadow: 0 0 15px rgba(61,220,151,0.8);
+}
+
+/* ── QUESTION MODAL ── */
+#qModal {
+position: fixed; inset: 0; z-index: 60;
+background: rgba(5,6,8,0.85);
+display: none;
+align-items: center; justify-content: center;
+padding: 20px;
+backdrop-filter: blur(6px);
+}
+#qModal.show { display: flex; animation: modal-reveal 0.4s cubic-bezier(0.16,1,0.3,1); }
+@keyframes modal-reveal {
+from { opacity:0; transform: scale(0.9) translateY(20px); }
+to { opacity:1; transform: scale(1) translateY(0); }
+}
+.qcard {
+background: #0E1A0A;
+border: 1px solid var(-border);
+box-shadow: var(-glow), 0 40px 80px rgba(0,0,0,0.8), inset 0 0 60px rgba(0,0,0,0.4);
+padding: 0;
+max-width: 720px; width: 100%;
+max-height: 90vh; overflow-y: auto;
+position: relative;
+}
+.qcard-header {
+background: linear-gradient(135deg, rgba(61,220,151,0.12), rgba(26,102,68,0.2));
+border-bottom: 1px solid var(-border);
+padding: 16px 24px;
+display: flex; justify-content: space-between; align-items: center;
+}
+.qcard-org {
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(9px, 1.5vw, 12px);
+letter-spacing: 3px; color: #3DDC97;
+}
+.qcard-num {
+font-family: 'Share Tech Mono', monospace;
+font-size: 10px; color: rgba(245,240,232,0.4);
+letter-spacing: 2px;
+}
+.timer-track {
+height: 3px; background: rgba(255,255,255,0.05);
+position: relative;
+}
+.timer-bar {
+height: 100%; background: var(-un-blue);
+box-shadow: 0 0 8px #3DDC97;
+transition: width 0.15s linear, background 0.4s;
+}
+.timer-bar.warn { background: var(-orange); box-shadow: 0 0 8px var(-orange); }
+.timer-bar.danger { background: var(-red); box-shadow: 0 0 8px var(-red); animation: danger-pulse 0.4s infinite; }
+@keyframes danger-pulse { 50% { opacity: 0.6; } }
+
+.qcard-body { padding: 24px; }
+.intel-tag {
+font-family: 'Share Tech Mono', monospace;
+font-size: 9px; letter-spacing: 4px;
+color: #3DDC97; margin-bottom: 10px;
+}
+.qtext {
+font-family: 'Rajdhani', sans-serif;
+font-size: clamp(14px, 2.5vw, 20px);
+font-weight: 600; line-height: 1.6;
+color: var(-cream); margin-bottom: 20px;
+}
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt-btn {
+background: rgba(255,255,255,0.03);
+border: 1px solid rgba(201,168,76,0.2);
+color: var(-cream);
+font-family: 'Rajdhani', sans-serif;
+font-size: clamp(11px, 1.8vw, 15px);
+font-weight: 600;
+padding: 14px 16px;
+cursor: pointer;
+text-align: left;
+line-height: 1.5;
+transition: all 0.2s;
+position: relative; overflow: hidden;
+}
+.opt-btn::after {
+content: '';
+position: absolute; inset: 0;
+background: var(-un-blue);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.2s;
+z-index: -1;
+opacity: 0.15;
+}
+.opt-btn:hover:not(:disabled)::after { transform: scaleX(1); }
+.opt-btn:hover:not(:disabled) { border-color: var(-gold); color: var(-cream); }
+.opt-btn .opt-key {
+font-family: 'Orbitron', sans-serif;
+font-size: 9px; color: #3DDC97;
+margin-right: 8px; letter-spacing: 1px;
+}
+.opt-btn.correct {
+background: rgba(0,255,136,0.15) !important;
+border-color: var(-green) !important;
+color: var(-green) !important;
+box-shadow: 0 0 20px rgba(0,255,136,0.3) !important;
+}
+.opt-btn.wrong {
+background: rgba(255,51,85,0.15) !important;
+border-color: var(-red) !important;
+color: var(-red) !important;
+animation: wrong-shake 0.4s ease !important;
+}
+@keyframes wrong-shake {
+0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}
+}
+.opt-btn:disabled { cursor: default; }
+.qcard-hint {
+font-family: 'Share Tech Mono', monospace;
+font-size: 8px; letter-spacing: 2px;
+color: rgba(245,240,232,0.2);
+text-align: center; margin-top: 14px;
+}
+
+/* RESULT FLASH */
+#rFlash {
+position: fixed; inset: 0; z-index: 70;
+display: none; align-items: center; justify-content: center;
+pointer-events: none;
+}
+#rFlash.show { display: flex; }
+.rf-inner {
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(24px, 5vw, 56px);
+font-weight: 900;
+text-align: center;
+animation: rf-anim 1.6s ease forwards;
+}
+@keyframes rf-anim {
+0%{opacity:0;transform:scale(0.5) translateY(30px)}
+20%{opacity:1;transform:scale(1.05) translateY(0)}
+70%{opacity:1;transform:scale(1)}
+100%{opacity:0;transform:scale(0.95) translateY(-20px)}
+}
+.rf-correct { color: var(-green); text-shadow: 0 0 30px var(-green), 0 0 60px rgba(0,255,136,0.4); }
+.rf-wrong { color: var(-red); text-shadow: 0 0 30px var(-red), 0 0 60px rgba(255,51,85,0.4); }
+
+/* LEVEL CLEAR */
+#lvlClear {
+background: rgba(5,6,8,0.95);
+backdrop-filter: blur(10px);
+gap: 20px;
+}
+.lc-stamp {
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(36px, 8vw, 80px);
+font-weight: 900;
+color: transparent;
+-webkit-text-stroke: 3px #3DDC97;
+letter-spacing: 4px;
+animation: stamp-in 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes stamp-in { from { transform: scale(2); opacity: 0; } }
+.lc-org { font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 4px; color: var(-un-blue); }
+.lc-score { font-family: 'Orbitron', sans-serif; font-size: 22px; color: #3DDC97; text-shadow: 0 0 20px rgba(61,220,151,0.4); }
+.lc-stars { font-size: 40px; letter-spacing: 6px; }
+.lc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; max-width: 480px; width: 100%; }
+.lc-stat {
+background: rgba(13,16,32,0.8);
+border: 1px solid var(-border);
+padding: 10px; text-align: center;
+}
+.lc-stat-val { font-family: 'Orbitron', sans-serif; font-size: 18px; color: var(-cream); display: block; margin-top: 4px; }
+.lc-stat-lbl { font-family: 'Share Tech Mono', monospace; font-size: 7px; letter-spacing: 2px; color: var(-gold); opacity: 0.7; }
+
+/* GAME OVER */
+#gameOver { background: rgba(5,6,8,0.97); gap: 20px; }
+.go-classified {
+font-family: 'Orbitron', sans-serif;
+font-size: clamp(28px, 6vw, 60px);
+font-weight: 900;
+color: var(-red);
+letter-spacing: 4px;
+-webkit-text-stroke: 1px rgba(255,51,85,0.5);
+text-shadow: 0 0 40px var(-red), 0 0 80px rgba(255,51,85,0.3);
+animation: go-flicker 0.6s infinite;
+}
+@keyframes go-flicker { 0%,100%{opacity:1}45%{opacity:0.8}50%{opacity:0.4}55%{opacity:0.9} }
+.go-sub { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 4px; color: rgba(245,240,232,0.4); }
+
+/* WIN */
+#winScreen { background: radial-gradient(ellipse at 50% 50%, #0A1A06 0%, #060C05 70%); gap: 20px; }
+.win-seal {
+width: 100px; height: 100px; border-radius: 50%;
+border: 3px solid var(-un-blue);
+display: flex; align-items: center; justify-content: center;
+font-size: 50px;
+box-shadow: 0 0 40px rgba(61,220,151,0.4), inset 0 0 30px rgba(61,220,151,0.1);
+animation: seal-spin 8s linear infinite;
+}
+@keyframes seal-spin { to { box-shadow: 0 0 40px rgba(201,168,76,0.4), inset 0 0 30px rgba(201,168,76,0.1), 0 0 0 20px rgba(201,168,76,0.02), 0 0 0 40px rgba(0,158,219,0.02); } }
+.win-title { font-family: 'Orbitron', sans-serif; font-size: clamp(14px, 3vw, 28px); color: #3DDC97; text-align: center; text-shadow: var(-glow); letter-spacing: 3px; }
+.win-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; max-width: 460px; width: 100%; }
+.win-stat { background: rgba(13,16,32,0.8); border: 1px solid var(-border); padding: 12px; text-align: center; }
+.win-stat-val { font-family: 'Orbitron', sans-serif; font-size: 20px; color: #3DDC97; display: block; margin-top: 6px; }
+.win-stat-lbl { font-family: 'Share Tech Mono', monospace; font-size: 7px; letter-spacing: 2px; color: rgba(245,240,232,0.5); }
+
+/* BTN SECONDARY */
+.btn-secondary {
+background: transparent;
+border: 1px solid var(-border);
+color: var(-cream);
+font-family: 'Rajdhani', sans-serif;
+font-size: 15px; font-weight: 700;
+letter-spacing: 3px; padding: 12px 32px;
+cursor: pointer; transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(-gold); color: var(-gold); box-shadow: 0 0 20px rgba(61,220,151,0.25); }
+
+/* NOTIFICATION */
+#notif {
+position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+z-index: 40; pointer-events: none;
+font-family: 'Share Tech Mono', monospace;
+font-size: 10px; letter-spacing: 3px;
+background: rgba(13,16,32,0.95);
+border: 1px solid #3DDC97;
+padding: 8px 20px;
+color: #3DDC97;
+box-shadow: 0 0 20px rgba(61,220,151,0.25);
+opacity: 0; transition: opacity 0.3s;
+}
+#notif.show { opacity: 1; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #060C05; }
+::-webkit-scrollbar-thumb { background: var(-un-blue); opacity: 0.5; }
+</style>
+
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="notif"></div>
+
+<!-- ══════════ INTRO ══════════ -->
+
+<div class="screen" id="intro">
+  <div class="intro-bg">
+    <div class="globe-ring"></div>
+    <div class="globe-ring"></div>
+    <div class="globe-ring"></div>
+  </div>
+  <div class="intro-content">
+    <div class="agency-tag">UNITED NATIONS - CLASSIFIED</div>
+    <div class="main-title">UN CRISIS</div>
+    <div class="subtitle">CRISIS PROTOCOL</div>
+    <div class="divider"></div>
+    <div class="stat-row">
+      <div class="stat-chip">7 CRISIS ZONES</div>
+      <div class="stat-chip">42 INTEL FILES</div>
+      <div class="stat-chip">TOP-DOWN RPG</div>
+    </div>
+    <button class="btn-primary" id="btnStart">BEGIN MISSION</button>
+  </div>
+</div>
+
+<!-- ══════════ GAME CANVAS ══════════ -->
+
+<canvas id="gameCanvas"></canvas>
+
+<!-- ══════════ HUD ══════════ -->
+
+<div id="hud">
+  <div class="hud-top">
+    <div class="hud-panel">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-val" id="hScore">0</div>
+    </div>
+    <div class="hud-panel" style="text-align:center">
+      <div class="hud-label">Mission Zone</div>
+      <div class="hud-val" id="hZone">Zone 1</div>
+    </div>
+    <div class="hud-panel">
+      <div class="hud-label">Vitals</div>
+      <div class="health-bar-wrap">
+        <div class="health-bar"><div class="health-fill" id="hHealth" style="width:100%"></div></div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:2px;" id="hHealthTxt">████████ 100%</div>
+      </div>
+    </div>
+  </div>
+  <div class="minimap-wrap">
+    <div class="minimap" id="minimap"></div>
+    <div class="minimap-label">TACTICAL MAP</div>
+  </div>
+  <div class="hud-bottom">
+    <div class="objective-panel">
+      <div class="obj-label">OBJECTIVE</div>
+      <div class="obj-text" id="hObj">Collect all intel files</div>
+    </div>
+    <div class="combo-panel" id="comboPanel">
+      <div class="hud-label">Intel Streak</div>
+      <div class="combo-num" id="comboNum">0x</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ QUESTION MODAL ══════════ -->
+
+<div id="qModal">
+  <div class="qcard">
+    <div class="qcard-header">
+      <div class="qcard-org" id="qOrg">UNITED NATIONS</div>
+      <div class="qcard-num" id="qNum">INTEL FILE 1/6</div>
+    </div>
+    <div class="timer-track"><div class="timer-bar" id="timerBar"></div></div>
+    <div class="qcard-body">
+      <div class="intel-tag">▸ CLASSIFIED BRIEFING - ANSWER TO PROCEED</div>
+      <div class="qtext" id="qText"></div>
+      <div class="options" id="qOpts"></div>
+      <div class="qcard-hint">PRESS A · B · C · D FOR RAPID RESPONSE</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT FLASH -->
+
+<div id="rFlash"><div class="rf-inner" id="rfInner"></div></div>
+
+<!-- ══════════ LEVEL CLEAR ══════════ -->
+
+<div class="screen off" id="lvlClear">
+  <div class="lc-stamp">CLEARED</div>
+  <div class="lc-org" id="lcOrg">ZONE 1 - UNITED NATIONS</div>
+  <div class="lc-stars" id="lcStars">★★★</div>
+  <div class="lc-score" id="lcScore">+0 PTS</div>
+  <div class="lc-grid">
+    <div class="lc-stat"><div class="lc-stat-lbl">INTEL</div><div class="lc-stat-val" id="lcIntel">0/6</div></div>
+    <div class="lc-stat"><div class="lc-stat-lbl">ACCURACY</div><div class="lc-stat-val" id="lcAcc">0%</div></div>
+    <div class="lc-stat"><div class="lc-stat-lbl">STREAK</div><div class="lc-stat-val" id="lcStreak">0x</div></div>
+  </div>
+  <button class="btn-primary" id="btnNext">NEXT ZONE</button>
+</div>
+
+<!-- ══════════ GAME OVER ══════════ -->
+
+<div class="screen off" id="gameOver">
+  <div class="go-classified">MISSION FAILED</div>
+  <div class="go-sub">MISSION COMPROMISED - SECURITY BREACH DETECTED</div>
+  <div style="font-family:'Orbitron',sans-serif;font-size:20px;color:#3DDC97" id="goScore">SCORE: 0</div>
+  <button class="btn-primary" id="btnRetry">RETRY MISSION ↺</button>
+</div>
+
+<!-- ══════════ WIN ══════════ -->
+
+<div class="screen off" id="winScreen">
+  <div class="win-seal" style="font-size:42px;letter-spacing:2px">UN</div>
+  <div class="win-title">ALL ZONES SECURED<br>MISSION COMPLETE</div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:rgba(245,240,232,0.4)">SECRETARY-GENERAL SENDS COMMENDATIONS</div>
+  <div class="win-stats">
+    <div class="win-stat"><div class="win-stat-lbl">FINAL SCORE</div><div class="win-stat-val" id="wScore">0</div></div>
+    <div class="win-stat"><div class="win-stat-lbl">ACCURACY</div><div class="win-stat-val" id="wAcc">0%</div></div>
+    <div class="win-stat"><div class="win-stat-lbl">ZONES</div><div class="win-stat-val">7/7</div></div>
+    <div class="win-stat"><div class="win-stat-lbl">BEST STREAK</div><div class="win-stat-val" id="wStreak">0x</div></div>
+  </div>
+  <button class="btn-primary" id="btnReplay">NEW MISSION ↺</button>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════
+//   QUESTION DATABASE
+// ════════════════════════════════════════════════════
+const ZONES = [
+  { id:0, name:"United Nations HQ", short:"UN HQ", emoji:"🏛️",
+    color:"#3DDC97", wallColor:"#0A1A10", floorA:"#0A1208", floorB:"#081006",
+    qs:[
+      {q:"When did the United Nations officially come into existence?", a:"24 October 1945", o:["1 January 1942","24 October 1945","8 May 1945","26 June 1945"]},
+      {q:"Which body is the 'enforcement' arm of the UN?", a:"Security Council", o:["General Assembly","ICJ","ECOSOC","Security Council"]},
+      {q:"How many permanent members does the Security Council have?", a:"5", o:["3","5","7","10"]},
+      {q:"How many member states does the UN have?", a:"193", o:["185","191","193","197"]},
+      {q:"Who are the 'Blue Helmets'?", a:"UN Peacekeeping Forces", o:["NATO Forces","UN Police","UN Peacekeeping Forces","Security Council Guards"]},
+      {q:"How many SDGs are there?", a:"17", o:["12","15","17","20"]},
+    ]
+  },
+  { id:1, name:"ICJ - Peace Palace", short:"ICJ", emoji:"⚖️",
+    color:"#E8C547", wallColor:"#2A2A1A", floorA:"#1E1E10", floorB:"#1A1A0C",
+    qs:[
+      {q:"Where is the ICJ headquartered?", a:"The Hague", o:["Brussels","Geneva","The Hague","Amsterdam"]},
+      {q:"How many judges does the ICJ have?", a:"15", o:["9","12","15","21"]},
+      {q:"ICJ judges are elected by:", a:"GA & Security Council", o:["Only the GA","Only the SC","GA & Security Council","The Secretary-General"]},
+      {q:"What is the name of the ICJ building?", a:"Peace Palace", o:["Hall of Justice","UN Palace","Peace Palace","Hague Tribunal"]},
+      {q:"Who can enforce ICJ judgments?", a:"Security Council", o:["General Assembly","ICJ itself","Secretary-General","Security Council"]},
+      {q:"Is a country obliged to attend the ICJ?", a:"No - it is voluntary", o:["Yes, always","No - it is voluntary","Only for SC members","Only for territorial disputes"]},
+    ]
+  },
+  { id:2, name:"World Bank & IMF", short:"WB/IMF", emoji:"🏦",
+    color:"#2DC653", wallColor:"#0A2010", floorA:"#0C1A0C", floorB:"#081408",
+    qs:[
+      {q:"Why was the World Bank established?", a:"Reconstruct economies after WWII", o:["Regulate global trade","Create world currency","Reconstruct economies after WWII","Fund military ops"]},
+      {q:"Where is World Bank headquarters?", a:"Washington D.C.", o:["New York","London","Washington D.C.","Geneva"]},
+      {q:"How many organizations form the World Bank Group?", a:"5", o:["3","4","5","6"]},
+      {q:"When was the IMF founded?", a:"July 1944", o:["January 1942","October 1945","July 1944","April 1947"]},
+      {q:"What determines borrowing power in the IMF?", a:"Quota", o:["GDP","Population","Quota","Trade volume"]},
+      {q:"How many members does the IMF have?", a:"191", o:["185","189","191","193"]},
+    ]
+  },
+  { id:3, name:"WHO - Geneva", short:"WHO", emoji:"⚕️",
+    color:"#FF3355", wallColor:"#2A0A10", floorA:"#1E0808", floorB:"#180606",
+    qs:[
+      {q:"Where is WHO headquarters?", a:"Geneva, Switzerland", o:["New York","Brussels","Washington D.C.","Geneva, Switzerland"]},
+      {q:"When is World Health Day?", a:"April 7", o:["January 1","March 21","April 7","October 10"]},
+      {q:"When was WHO established?", a:"April 7, 1948", o:["October 24, 1945","January 1, 1946","April 7, 1948","June 25, 1950"]},
+      {q:"What is WHO's supreme decision-making body?", a:"World Health Assembly", o:["Executive Board","Director-General Council","World Health Assembly","Security Committee"]},
+      {q:"How many member states does WHO have?", a:"194", o:["189","191","193","194"]},
+      {q:"WHO Collaborating Centers in Mexico City:", a:"12", o:["6","8","12","15"]},
+    ]
+  },
+  { id:4, name:"ILO & FAO", short:"ILO/FAO", emoji:"🌾",
+    color:"#FF8C00", wallColor:"#1A1000", floorA:"#141000", floorB:"#100C00",
+    qs:[
+      {q:"When was the ILO founded?", a:"1919", o:["1912","1919","1927","1945"]},
+      {q:"The ILO was formed as result of:", a:"Treaty of Versailles", o:["Treaty of Berne","Treaty of Rome","Treaty of Versailles","San Francisco Charter"]},
+      {q:"ILO received the Nobel Peace Prize in:", a:"1969", o:["1945","1960","1969","1975"]},
+      {q:"Where are FAO headquarters?", a:"Rome, Italy", o:["Geneva","New York","Brussels","Rome, Italy"]},
+      {q:"When is World Food Day?", a:"October 16", o:["September 30","October 16","November 1","December 10"]},
+      {q:"How many member states does FAO have?", a:"194", o:["189","191","193","194"]},
+    ]
+  },
+  { id:5, name:"UNESCO & ICAO", short:"UNESCO/ICAO", emoji:"✈️",
+    color:"#9C27B0", wallColor:"#1A0020", floorA:"#120018", floorB:"#0E0014",
+    qs:[
+      {q:"Where are UNESCO headquarters?", a:"Paris, France", o:["London","Brussels","Rome","Paris, France"]},
+      {q:"What is UNESCO's supreme organ?", a:"General Conference", o:["Executive Board","Director Council","General Conference","Plenary Assembly"]},
+      {q:"UNESCO was created in:", a:"1945", o:["1943","1945","1948","1951"]},
+      {q:"Where are ICAO headquarters?", a:"Montreal, Canada", o:["Chicago","Washington D.C.","London","Montreal, Canada"]},
+      {q:"Convention where ICAO was created:", a:"Chicago Convention", o:["Tokyo Convention","Paris Convention","Chicago Convention","Montreal Convention"]},
+      {q:"International Civil Aviation Day:", a:"December 7", o:["October 9","November 15","December 7","January 13"]},
+    ]
+  },
+  { id:6, name:"IMO & UN Programs", short:"IMO/Programs", emoji:"🌐",
+    color:"#00F5FF", wallColor:"#001A1A", floorA:"#001414", floorB:"#001010",
+    qs:[
+      {q:"Where are IMO headquarters?", a:"London, U.K.", o:["New York","Brussels","Rotterdam","London, U.K."]},
+      {q:"The Titanic disaster led to which convention?", a:"SOLAS", o:["MARPOL","SOLAS","COLREG","ISM Code"]},
+      {q:"When was IFAD established?", a:"1977", o:["1970","1974","1977","1982"]},
+      {q:"Which UN program assists Palestinian refugees?", a:"UNRWA", o:["UNHCR","UNDP","UNRWA","UNICEF"]},
+      {q:"Global champion for gender equality:", a:"UN Women", o:["UNFPA","UNICEF","UNESCO","UN Women"]},
+      {q:"UNEP was created in:", a:"1972", o:["1945","1965","1972","1980"]},
+    ]
+  },
+];
+
+// ════════════════════════════════════════════════════
+//   CANVAS SETUP
+// ════════════════════════════════════════════════════
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+// Cursor
+const cursorEl = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursorEl.style.left = e.clientX + 'px';
+  cursorEl.style.top = e.clientY + 'px';
+});
+
+// ════════════════════════════════════════════════════
+//   GAME STATE
+// ════════════════════════════════════════════════════
+let gs = {};
+let loopId = null;
+let lastTs = 0;
+const keys = {};
+document.addEventListener('keydown', e => { keys[e.key] = true; handleKey(e.key); });
+document.addEventListener('keyup', e => { keys[e.key] = false; });
+
+function handleKey(k) {
+  if (gs.qActive) {
+    const m = { a:0, A:0, b:1, B:1, c:2, C:2, d:3, D:3 };
+    if (m[k] !== undefined) pickOpt(m[k]);
+  }
+}
+
+// Touch movement
+let touchTarget = null;
+canvas.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  touchTarget = { x: t.clientX, y: t.clientY };
+  e.preventDefault();
+}, { passive: false });
+canvas.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  touchTarget = { x: t.clientX, y: t.clientY };
+  e.preventDefault();
+}, { passive: false });
+canvas.addEventListener('touchend', e => { touchTarget = null; e.preventDefault(); }, { passive: false });
+
+// ════════════════════════════════════════════════════
+//   LEVEL BUILDER
+// ════════════════════════════════════════════════════
+const TILE = 48;
+const MAP_W = 28, MAP_H = 20;
+
+function buildZone(zi) {
+  const zone = ZONES[zi];
+  const qs = [...zone.qs].sort(() => Math.random() - 0.5);
+
+  // Generate tile map: 0=floor, 1=wall, 2=door, 3=exit
+  const map = [];
+  for (let r = 0; r < MAP_H; r++) {
+    map.push([]);
+    for (let c = 0; c < MAP_W; c++) {
+      // border walls
+      if (r === 0 || r === MAP_H-1 || c === 0 || c === MAP_W-1) map[r].push(1);
+      else map[r].push(0);
+    }
+  }
+
+  // Add interior walls for maze-like corridors
+  const wallDefs = [
+    [3,3,8,1],[3,5,1,6],[10,3,1,5],[12,3,6,1],[12,8,6,1],
+    [3,10,8,1],[3,12,1,5],[10,10,1,5],[15,10,6,1],[15,12,1,5],
+    [20,3,1,6],[22,3,4,1],[20,10,1,6],[22,10,4,1],
+    [6,15,10,1],[16,15,1,3],
+  ];
+  wallDefs.forEach(([c,r,w,h]) => {
+    for (let dr = 0; dr < h; dr++)
+      for (let dc = 0; dc < w; dc++)
+        if (r+dr < MAP_H-1 && c+dc < MAP_W-1 && r+dr > 0 && c+dc > 0)
+          map[r+dr][c+dc] = 1;
+  });
+
+  // Intel file positions (question triggers)
+  const intelPos = [
+    {c:5,r:2},{c:14,r:2},{c:22,r:2},
+    {c:5,r:7},{c:14,r:7},{c:22,r:7},
+    {c:5,r:13},{c:14,r:13},{c:22,r:13},
+    {c:5,r:17},{c:14,r:17},{c:22,r:17},
+  ].slice(0, qs.length);
+
+  // Enemy positions
+  const enemyDefs = [
+    {c:8,r:4,dx:0.8},{c:16,r:4,dx:-0.7},{c:8,r:11,dx:0.9},
+    {c:16,r:11,dx:-0.8},{c:24,r:14,dx:0.6},{c:8,r:17,dx:0.7},
+  ];
+
+  // Health pickups
+  const healthPos = [{c:11,r:9},{c:23,r:16}];
+
+  // Score pickups
+  const scorePos = [];
+  for (let i = 0; i < 12; i++)
+    scorePos.push({ c: 2+Math.floor(Math.random()*24), r: 2+Math.floor(Math.random()*16), got: false });
+
+  // Extraction point (exit)
+  map[17][25] = 3;
+
+  // Place enemies
+  const enemies = enemyDefs.map(e => ({
+    x: e.c * TILE + TILE/2,
+    y: e.r * TILE + TILE/2,
+    dx: e.dx, dy: 0,
+    w: 28, h: 28,
+    alive: true, frame: 0, ft: 0,
+    bounceTimer: 0,
+  }));
+
+  // Player start
+  const player = {
+    x: 2 * TILE + TILE/2, y: 2 * TILE + TILE/2,
+    w: 22, h: 22,
+    vx: 0, vy: 0,
+    facing: 0, // 0=right,1=left,2=up,3=down
+    frame: 0, ft: 0,
+    invincible: 0,
+  };
+
+  // Intel files
+  const intels = intelPos.map((p, i) => ({
+    x: p.c * TILE + TILE/2, y: p.r * TILE + TILE/2,
+    w: 24, h: 24,
+    collected: false, qIdx: i,
+    anim: Math.random() * Math.PI * 2,
+    pulse: Math.random() * Math.PI * 2,
+  }));
+
+  // Health pickups
+  const healths = healthPos.map(p => ({
+    x: p.c * TILE + TILE/2, y: p.r * TILE + TILE/2,
+    w: 20, h: 20, got: false, anim: 0,
+  }));
+
+  // Particles
+  const particles = [];
+
+  gs = {
+    zi, zone, qs, map, player, enemies, intels, healths, scorePos, particles,
+    score: gs.score || 0,
+    health: gs.health !== undefined ? gs.health : 100,
+    lives: gs.lives !== undefined ? gs.lives : 3,
+    combo: 0, maxCombo: gs.maxCombo || 0,
+    totalCorrect: gs.totalCorrect || 0,
+    totalAnswered: gs.totalAnswered || 0,
+    levelCorrect: 0, levelScore: 0,
+    qActive: false, levelEnding: false,
+    currentQIdx: 0, currentOpts: [],
+    camX: 0, camY: 0,
+    totalW: MAP_W * TILE, totalH: MAP_H * TILE,
+  };
+}
+
+// ════════════════════════════════════════════════════
+//   LOOP
+// ════════════════════════════════════════════════════
+function startLoop() {
+  if (loopId) { cancelAnimationFrame(loopId); loopId = null; }
+  lastTs = performance.now();
+  loopId = requestAnimationFrame(tick);
+}
+function stopLoop() { if (loopId) { cancelAnimationFrame(loopId); loopId = null; } }
+function tick(ts) {
+  const dt = Math.min((ts - lastTs) / 16.67, 3);
+  lastTs = ts;
+  update(dt);
+  draw();
+  loopId = requestAnimationFrame(tick);
+}
+
+// ════════════════════════════════════════════════════
+//   UPDATE
+// ════════════════════════════════════════════════════
+const SPD = 2.4;
+
+function isSolid(x, y) {
+  const c = Math.floor(x / TILE);
+  const r = Math.floor(y / TILE);
+  if (c < 0 || r < 0 || c >= MAP_W || r >= MAP_H) return true;
+  return gs.map[r][c] === 1;
+}
+
+function moveEntity(e, vx, vy) {
+  const hw = e.w / 2 - 2, hh = e.h / 2 - 2;
+  let nx = e.x + vx, ny = e.y + vy;
+  // X
+  if (!isSolid(nx - hw, e.y - hh) && !isSolid(nx - hw, e.y + hh) &&
+      !isSolid(nx + hw, e.y - hh) && !isSolid(nx + hw, e.y + hh)) {
+    e.x = nx;
+  } else { if (e.dx !== undefined) e.dx *= -1; }
+  // Y
+  nx = e.x;
+  if (!isSolid(nx - hw, ny - hh) && !isSolid(nx - hw, ny + hh) &&
+      !isSolid(nx + hw, ny - hh) && !isSolid(nx + hw, ny + hh)) {
+    e.y = ny;
+  } else { if (e.dy !== undefined) e.dy *= -1; }
+}
+
+function update(dt) {
+  if (gs.qActive || gs.levelEnding) return;
+  const {player, enemies, intels, healths, particles} = gs;
+
+  // Player input
+  let pvx = 0, pvy = 0;
+  if (keys['ArrowLeft'] || keys['a']) { pvx = -SPD; player.facing = 1; }
+  else if (keys['ArrowRight'] || keys['d']) { pvx = SPD; player.facing = 0; }
+  if (keys['ArrowUp'] || keys['w']) { pvy = -SPD; player.facing = 2; }
+  else if (keys['ArrowDown'] || keys['s']) { pvy = SPD; player.facing = 3; }
+
+  // Diagonal normalize
+  if (pvx !== 0 && pvy !== 0) { pvx *= 0.707; pvy *= 0.707; }
+
+  // Touch
+  if (touchTarget) {
+    const worldTX = touchTarget.x + gs.camX;
+    const worldTY = touchTarget.y + gs.camY;
+    const tdx = worldTX - player.x, tdy = worldTY - player.y;
+    const tlen = Math.sqrt(tdx*tdx + tdy*tdy);
+    if (tlen > 15) {
+      pvx = (tdx / tlen) * SPD;
+      pvy = (tdy / tlen) * SPD;
+      if (Math.abs(tdx) > Math.abs(tdy)) player.facing = tdx > 0 ? 0 : 1;
+      else player.facing = tdy > 0 ? 3 : 2;
+    }
+  }
+
+  moveEntity(player, pvx * dt, pvy * dt);
+
+  // Player animation
+  if (pvx !== 0 || pvy !== 0) {
+    player.ft++;
+    if (player.ft > 7) { player.frame = (player.frame + 1) % 4; player.ft = 0; }
+  } else { player.frame = 0; }
+
+  if (player.invincible > 0) player.invincible--;
+
+  // Enemies
+  enemies.forEach(e => {
+    if (!e.alive) return;
+    e.x += e.dx * dt;
+    // Bounce off walls
+    if (isSolid(e.x - e.w/2 + 2, e.y) || isSolid(e.x + e.w/2 - 2, e.y)) e.dx *= -1;
+    e.ft++;
+    if (e.ft > 8) { e.frame = (e.frame + 1) % 4; e.ft = 0; }
+
+    // Collision with player
+    if (player.invincible === 0) {
+      const dx = Math.abs(player.x - e.x), dy = Math.abs(player.y - e.y);
+      if (dx < (player.w + e.w) / 2 - 4 && dy < (player.h + e.h) / 2 - 4) {
+        player.invincible = 100;
+        gs.health -= 25;
+        gs.combo = 0;
+        spawnParts(player.x, player.y, '#FF3355', 10);
+        updateHUD();
+        if (gs.health <= 0) { stopLoop(); doGameOver(); return; }
+      }
+    }
+  });
+
+  // Intel collection
+  intels.forEach(f => {
+    if (f.collected) return;
+    f.anim += 0.04;
+    f.pulse += 0.06;
+    const dx = Math.abs(player.x - f.x), dy = Math.abs(player.y - f.y);
+    if (dx < 24 && dy < 24) {
+      f.collected = true;
+      spawnParts(f.x, f.y, gs.zone.color, 14);
+      triggerQ(f.qIdx);
+    }
+  });
+
+  // Health pickups
+  healths.forEach(h => {
+    if (h.got) return;
+    h.anim += 0.05;
+    const dx = Math.abs(player.x - h.x), dy = Math.abs(player.y - h.y);
+    if (dx < 22 && dy < 22) {
+      h.got = true;
+      gs.health = Math.min(100, gs.health + 30);
+      spawnParts(h.x, h.y, '#00FF88', 8);
+      showNotif('VITALS RESTORED +30');
+      updateHUD();
+    }
+  });
+
+  // Score pickups
+  gs.scorePos.forEach(s => {
+    if (s.got) return;
+    // Check if not in a wall
+    const c = Math.floor(s.c), r = Math.floor(s.r);
+    if (gs.map[r] && gs.map[r][c] === 1) { s.got = true; return; }
+    const sx = s.c * TILE + TILE/2, sy = s.r * TILE + TILE/2;
+    const dx = Math.abs(player.x - sx), dy = Math.abs(player.y - sy);
+    if (dx < 20 && dy < 20) {
+      s.got = true;
+      gs.score += 25; gs.levelScore += 25;
+      spawnParts(sx, sy, '#D4A843', 5);
+      updateHUD();
+    }
+  });
+
+  // Extraction point
+  const exitC = 25, exitR = 17;
+  const exitX = exitC * TILE + TILE/2, exitY = exitR * TILE + TILE/2;
+  const edx = Math.abs(player.x - exitX), edy = Math.abs(player.y - exitY);
+  const allIntels = intels.every(f => f.collected);
+  if (edx < 36 && edy < 36 && !gs.levelEnding) {
+    if (allIntels) {
+      gs.levelEnding = true;
+      doLevelClear();
+    } else {
+      const remaining = intels.filter(f => !f.collected).length;
+      showNotif(`COLLECT ${remaining} MORE INTEL FILE${remaining > 1 ? 'S' : ''} FIRST`);
+    }
+  }
+
+  // Particles
+  gs.particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.vx *= 0.94; p.vy *= 0.94;
+    p.life--;
+    p.alpha = p.life / p.maxLife;
+  });
+  gs.particles = gs.particles.filter(p => p.life > 0);
+
+  // Camera - smooth follow
+  const targetCX = player.x - W / 2;
+  const targetCY = player.y - H / 2;
+  gs.camX += (targetCX - gs.camX) * 0.1;
+  gs.camY += (targetCY - gs.camY) * 0.1;
+  gs.camX = Math.max(0, Math.min(gs.camX, gs.totalW - W));
+  gs.camY = Math.max(0, Math.min(gs.camY, gs.totalH - H));
+
+  // Update objective
+  const rem = intels.filter(f => !f.collected).length;
+  document.getElementById('hObj').textContent = rem > 0
+    ? `Collect ${rem} intel file${rem > 1 ? 's' : ''}, then extract`
+    : 'Reach the extraction point!';
+
+  // Minimap
+  drawMinimap();
+}
+
+function spawnParts(x, y, color, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = Math.random() * 3 + 1;
+    gs.particles.push({
+      x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp,
+      color, life: 30 + Math.random()*20, maxLife: 50, alpha: 1,
+      r: Math.random()*3 + 1,
+    });
+  }
+}
+
+// ════════════════════════════════════════════════════
+//   DRAW
+// ════════════════════════════════════════════════════
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.translate(-gs.camX, -gs.camY);
+  drawWorld();
+  drawPickups();
+  drawEnemies();
+  drawPlayer();
+  drawParticles();
+  ctx.restore();
+}
+
+function drawWorld() {
+  const zone = gs.zone;
+  const startC = Math.floor(gs.camX / TILE);
+  const endC = Math.ceil((gs.camX + W) / TILE) + 1;
+  const startR = Math.floor(gs.camY / TILE);
+  const endR = Math.ceil((gs.camY + H) / TILE) + 1;
+
+  for (let r = startR; r < Math.min(endR, MAP_H); r++) {
+    for (let c = startC; c < Math.min(endC, MAP_W); c++) {
+      const x = c * TILE, y = r * TILE;
+      const tile = gs.map[r][c];
+      if (tile === 1) {
+        // Wall
+        ctx.fillStyle = zone.wallColor;
+        ctx.fillRect(x, y, TILE, TILE);
+        // Wall highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillRect(x, y, TILE, 3);
+        ctx.fillRect(x, y, 3, TILE);
+        // Wall shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.fillRect(x, y + TILE - 3, TILE, 3);
+        ctx.fillRect(x + TILE - 3, y, 3, TILE);
+        // Zone color accent
+        ctx.fillStyle = zone.color + '20';
+        ctx.fillRect(x + 3, y + 3, TILE - 6, TILE - 6);
+      } else if (tile === 3) {
+        // Exit
+        const t = Date.now() / 800;
+        const g = ctx.createRadialGradient(x+TILE/2,y+TILE/2,0,x+TILE/2,y+TILE/2,TILE*.8);
+        g.addColorStop(0, zone.color + 'AA');
+        g.addColorStop(1, zone.floorA);
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, TILE, TILE);
+        // Pulsing ring
+        ctx.save();
+        ctx.strokeStyle = zone.color;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.5 + 0.4 * Math.sin(t);
+        ctx.strokeRect(x + 4, y + 4, TILE - 8, TILE - 8);
+        ctx.globalAlpha = 1;
+        ctx.font = '18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle='#fff'; ctx.font='bold 11px Orbitron,sans-serif'; ctx.fillText('EXIT', x + TILE/2, y + TILE/2);
+        ctx.restore();
+      } else {
+        // Floor - checkerboard
+        ctx.fillStyle = (r + c) % 2 === 0 ? zone.floorA : zone.floorB;
+        ctx.fillRect(x, y, TILE, TILE);
+        // Subtle grid line
+        ctx.strokeStyle = 'rgba(255,255,255,0.02)';
+        ctx.lineWidth = 0.5;
+        ctx.strokeRect(x, y, TILE, TILE);
+      }
+    }
+  }
+
+  // Zone color ambient light on floor
+  const gl = ctx.createRadialGradient(gs.player.x, gs.player.y, 0, gs.player.x, gs.player.y, 200);
+  gl.addColorStop(0, gs.zone.color + '15');
+  gl.addColorStop(1, 'transparent');
+  ctx.fillStyle = gl;
+  ctx.fillRect(gs.camX, gs.camY, W, H);
+}
+
+function drawPickups() {
+  const t = Date.now() / 600;
+
+  // Score pickups (gold coins)
+  gs.scorePos.forEach(s => {
+    if (s.got) return;
+    const sx = s.c * TILE + TILE/2, sy = s.r * TILE + TILE/2;
+    const c = Math.floor(s.c), r = Math.floor(s.r);
+    if (gs.map[r] && gs.map[r][c] === 1) return;
+    if (sx < gs.camX - 30 || sx > gs.camX + W + 30) return;
+    ctx.save();
+    ctx.fillStyle = '#D4A843';
+    ctx.shadowColor = '#D4A843'; ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.ellipse(sx, sy + Math.sin(t + sx) * 2, 5, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Intel files
+  gs.intels.forEach(f => {
+    if (f.collected) return;
+    if (f.x < gs.camX - 40 || f.x > gs.camX + W + 40) return;
+    const bob = Math.sin(f.anim) * 4;
+    const pulse = 0.7 + Math.sin(f.pulse) * 0.3;
+    ctx.save();
+    ctx.shadowColor = gs.zone.color; ctx.shadowBlur = 15 * pulse;
+    // File body
+    ctx.fillStyle = gs.zone.color + 'CC';
+    ctx.fillRect(f.x - 10, f.y - 14 + bob, 20, 26);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillRect(f.x - 8, f.y - 12 + bob, 16, 22);
+    // Lines on file
+    ctx.fillStyle = gs.zone.color + 'AA';
+    for (let i = 0; i < 4; i++) ctx.fillRect(f.x - 5, f.y - 8 + bob + i * 5, 10, 1.5);
+    // Lock icon
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = gs.zone.color;
+    ctx.font='bold 10px sans-serif'; ctx.fillStyle='#fff'; ctx.fillText('?', f.x, f.y + bob);
+    ctx.restore();
+  });
+
+  // Health pickups
+  gs.healths.forEach(h => {
+    if (h.got) return;
+    const bob = Math.sin(h.anim * 2) * 3;
+    ctx.save();
+    ctx.shadowColor = '#00FF88'; ctx.shadowBlur = 12;
+    ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle='#00FF88'; ctx.font='bold 12px sans-serif'; ctx.fillText('+', h.x, h.y + bob);
+    ctx.restore();
+    h.anim += 0.04;
+  });
+
+  // Extraction point glow overlay
+  const exitX = 25 * TILE + TILE/2, exitY = 17 * TILE + TILE/2;
+  const allDone = gs.intels.every(f => f.collected);
+  if (allDone) {
+    ctx.save();
+    const t2 = Date.now() / 500;
+    ctx.strokeStyle = '#00F5FF';
+    ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.4 + 0.4 * Math.sin(t2);
+    ctx.shadowColor = '#00F5FF'; ctx.shadowBlur = 20;
+    ctx.strokeRect(25 * TILE - 6, 17 * TILE - 6, TILE + 12, TILE + 12);
+    ctx.restore();
+  }
+}
+
+function drawEnemies() {
+  gs.enemies.forEach(e => {
+    if (!e.alive) return;
+    if (e.x < gs.camX - 40 || e.x > gs.camX + W + 40) return;
+    const bob = Math.sin(e.ft * 0.3) * 1.5;
+    ctx.save();
+    ctx.translate(e.x, e.y + bob);
+    if (e.dx < 0) ctx.scale(-1, 1);
+    // Agent body
+    ctx.fillStyle = '#1A0A0A';
+    ctx.fillRect(-10, -12, 20, 20);
+    // Suit
+    ctx.fillStyle = '#2A0808';
+    ctx.fillRect(-8, -10, 16, 16);
+    // Head
+    ctx.fillStyle = '#8B5E3C';
+    ctx.fillRect(-7, -22, 14, 14);
+    // Hat
+    ctx.fillStyle = '#111';
+    ctx.fillRect(-9, -24, 18, 5);
+    ctx.fillRect(-6, -28, 12, 5);
+    // Eyes
+    ctx.fillStyle = '#FF3355';
+    ctx.shadowColor = '#FF3355'; ctx.shadowBlur = 6;
+    ctx.fillRect(-5, -18, 3, 3);
+    ctx.fillRect(2, -18, 3, 3);
+    // Feet
+    ctx.fillStyle = '#111';
+    ctx.fillRect(-9, 8, 8, 5);
+    ctx.fillRect(1, 8, 8, 5);
+    // Warning ring
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#FF3355' + '44';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, 20 + Math.sin(Date.now()/400)*3, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.restore();
+  });
+}
+
+const PLAYER_COLORS = { suit: '#1A3020', skin: '#FFD7AE', shirt: '#3DDC97', tie: '#D4A843' };
+function drawPlayer() {
+  const p = gs.player;
+  if (p.invincible > 0 && Math.floor(p.invincible / 6) % 2 === 0) return;
+  const walkBob = p.frame % 2 === 0 ? 1.5 : -1.5;
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  if (p.facing === 1) ctx.scale(-1, 1); // flip left
+
+  // Shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.beginPath(); ctx.ellipse(0, 13, 10, 4, 0, 0, Math.PI*2); ctx.fill();
+
+  // Legs
+  const lo = p.facing < 2 ? walkBob : 0;
+  ctx.fillStyle = '#0A1A30';
+  ctx.fillRect(-8, 4, 7, 12 + lo); ctx.fillRect(1, 4, 7, 12 - lo);
+  // Shoes
+  ctx.fillStyle = '#111';
+  ctx.fillRect(-10, 14 + lo, 9, 4); ctx.fillRect(1, 14 - lo, 9, 4);
+
+  // Body (suit)
+  ctx.fillStyle = PLAYER_COLORS.suit;
+  ctx.fillRect(-10, -10, 20, 18);
+  // UN blue shirt
+  ctx.fillStyle = PLAYER_COLORS.shirt;
+  ctx.fillRect(-6, -8, 12, 14);
+  // Gold tie
+  ctx.fillStyle = PLAYER_COLORS.tie;
+  ctx.fillRect(-2, -7, 4, 12);
+
+  // Head
+  ctx.fillStyle = PLAYER_COLORS.skin;
+  ctx.fillRect(-8, -24, 16, 16);
+  // Hair
+  ctx.fillStyle = '#3A2A1A';
+  ctx.fillRect(-9, -26, 18, 6);
+  // Eyes
+  ctx.fillStyle = '#222';
+  ctx.fillRect(-5, -20, 3, 3); ctx.fillRect(2, -20, 3, 3);
+  // UN badge
+  ctx.fillStyle = '#D4A843'; ctx.shadowColor = '#D4A843'; ctx.shadowBlur = 6;
+  ctx.fillRect(-3, -6, 6, 8);
+  ctx.fillStyle = '#1A3020'; ctx.shadowBlur = 0;
+  ctx.font = '4px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('UN', 0, -2);
+
+  ctx.restore();
+}
+
+function drawParticles() {
+  gs.particles.forEach(p => {
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color; ctx.shadowBlur = 6;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  });
+}
+
+function drawMinimap() {
+  const mm = document.getElementById('minimap');
+  const mc = mm.getContext ? mm : (() => {
+    const c = document.createElement('canvas');
+    c.width = 120; c.height = 90;
+    mm.appendChild(c); return c;
+  })();
+  // Use a static canvas inside the div
+  if (!mm._canvas) {
+    mm._canvas = document.createElement('canvas');
+    mm._canvas.width = 120; mm._canvas.height = 90;
+    mm._canvas.style.width = '100%'; mm._canvas.style.height = '100%';
+    mm.appendChild(mm._canvas);
+  }
+  const mctx = mm._canvas.getContext('2d');
+  const mW = 120, mH = 90;
+  const scaleX = mW / (MAP_W * TILE), scaleY = mH / (MAP_H * TILE);
+  mctx.fillStyle = '#060C05';
+  mctx.fillRect(0, 0, mW, mH);
+  for (let r = 0; r < MAP_H; r++) {
+    for (let c = 0; c < MAP_W; c++) {
+      const t = gs.map[r][c];
+      if (t === 1) mctx.fillStyle = '#1A2A14';
+      else if (t === 3) mctx.fillStyle = gs.zone.color;
+      else mctx.fillStyle = '#0A120A';
+      mctx.fillRect(c * TILE * scaleX, r * TILE * scaleY, TILE * scaleX + .5, TILE * scaleY + .5);
+    }
+  }
+  // Intel
+  gs.intels.forEach(f => {
+    mctx.fillStyle = f.collected ? '#444' : gs.zone.color;
+    mctx.fillRect(f.x * scaleX - 2, f.y * scaleY - 2, 4, 4);
+  });
+  // Enemies
+  gs.enemies.forEach(e => {
+    if (!e.alive) return;
+    mctx.fillStyle = '#FF3355';
+    mctx.fillRect(e.x * scaleX - 2, e.y * scaleY - 2, 4, 4);
+  });
+  // Player
+  mctx.fillStyle = '#00F5FF';
+  mctx.shadowColor = '#00F5FF'; mctx.shadowBlur = 4;
+  mctx.fillRect(gs.player.x * scaleX - 3, gs.player.y * scaleY - 3, 6, 6);
+  mctx.shadowBlur = 0;
+}
+
+// ════════════════════════════════════════════════════
+//   QUESTION SYSTEM
+// ════════════════════════════════════════════════════
+let qTimerInterv = null;
+
+function triggerQ(qIdx) {
+  if (gs.qActive) return;
+  if (qIdx >= gs.qs.length) return;
+  gs.qActive = true;
+  gs.currentQIdx = qIdx;
+  const q = gs.qs[qIdx];
+  const opts = [...q.o].sort(() => Math.random() - 0.5);
+  gs.currentOpts = opts;
+
+  document.getElementById('qOrg').textContent = gs.zone.emoji + ' ' + gs.zone.name.toUpperCase();
+  document.getElementById('qNum').textContent = `INTEL FILE ${qIdx + 1} / ${gs.qs.length}`;
+  document.getElementById('qText').textContent = q.q;
+
+  const grid = document.getElementById('qOpts'); grid.innerHTML = '';
+  ['A','B','C','D'].forEach((L, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-key">${L}</span>${opts[i]}`;
+    btn.onclick = () => pickOpt(i);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('qModal').classList.add('show');
+
+  // 20 second timer
+  let tv = 100;
+  const bar = document.getElementById('timerBar');
+  bar.style.width = '100%'; bar.className = 'timer-bar';
+  clearInterval(qTimerInterv);
+  qTimerInterv = setInterval(() => {
+    tv -= 0.83;
+    bar.style.width = tv + '%';
+    if (tv < 40) bar.className = 'timer-bar warn';
+    if (tv < 20) bar.className = 'timer-bar danger';
+    gs.timerVal = tv;
+    if (tv <= 0) { clearInterval(qTimerInterv); qTimeout(); }
+  }, 167);
+}
+
+function pickOpt(idx) {
+  clearInterval(qTimerInterv);
+  const q = gs.qs[gs.currentQIdx];
+  const chosen = gs.currentOpts[idx];
+  const btns = [...document.querySelectorAll('.opt-btn')];
+  btns.forEach(b => b.disabled = true);
+  const correct = chosen === q.a;
+
+  btns.forEach((b, i) => {
+    if (gs.currentOpts[i] === q.a) b.classList.add('correct');
+    else if (i === idx && !correct) b.classList.add('wrong');
+  });
+
+  gs.totalAnswered++;
+  if (correct) {
+    gs.totalCorrect++; gs.combo++; gs.levelCorrect++;
+    if (gs.combo > gs.maxCombo) gs.maxCombo = gs.combo;
+    const tb = Math.floor((gs.timerVal || 50) * 0.8);
+    const cb = gs.combo > 1 ? gs.combo * 75 : 0;
+    const pts = 150 + tb + cb;
+    gs.score += pts; gs.levelScore += pts;
+    showRFlash(`✓ +${pts}`, true);
+    updateCombo();
+  } else {
+    gs.combo = 0;
+    gs.health -= 15;
+    showRFlash('✗ WRONG', false);
+    updateCombo();
+    updateHUD();
+    if (gs.health <= 0) {
+      setTimeout(() => { document.getElementById('qModal').classList.remove('show'); gs.qActive = false; stopLoop(); doGameOver(); }, 1800);
+      return;
+    }
+  }
+  updateHUD();
+  setTimeout(() => { document.getElementById('qModal').classList.remove('show'); gs.qActive = false; }, 1800);
+}
+
+function qTimeout() {
+  const q = gs.qs[gs.currentQIdx];
+  const btns = [...document.querySelectorAll('.opt-btn')];
+  btns.forEach(b => { b.disabled = true; if (gs.currentOpts[[...btns].indexOf(b)] === q.a) b.classList.add('correct'); });
+  gs.combo = 0; gs.health -= 15;
+  showRFlash("⏰ TIMEOUT", false);
+  updateCombo(); updateHUD();
+  if (gs.health <= 0) {
+    setTimeout(() => { document.getElementById('qModal').classList.remove('show'); gs.qActive = false; stopLoop(); doGameOver(); }, 1800);
+    return;
+  }
+  setTimeout(() => { document.getElementById('qModal').classList.remove('show'); gs.qActive = false; }, 1800);
+}
+
+function showRFlash(txt, ok) {
+  const el = document.getElementById('rFlash'), inn = document.getElementById('rfInner');
+  inn.textContent = txt;
+  inn.className = 'rf-inner ' + (ok ? 'rf-correct' : 'rf-wrong');
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1700);
+}
+
+// ════════════════════════════════════════════════════
+//   HUD & NOTIFICATIONS
+// ════════════════════════════════════════════════════
+let notifTimer = null;
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function updateHUD() {
+  document.getElementById('hScore').textContent = gs.score.toLocaleString();
+  document.getElementById('hZone').textContent = `${gs.zone.emoji} Zone ${gs.zi + 1}/7`;
+  const hp = Math.max(0, gs.health);
+  const fill = document.getElementById('hHealth');
+  fill.style.width = hp + '%';
+  fill.className = 'health-fill' + (hp > 50 ? '' : hp > 25 ? ' mid' : ' low');
+  const bars = '█'.repeat(Math.ceil(hp / 10)) + '░'.repeat(10 - Math.ceil(hp / 10));
+  document.getElementById('hHealthTxt').textContent = bars + ' ' + hp + '%';
+}
+
+function updateCombo() {
+  const el = document.getElementById('comboPanel'), num = document.getElementById('comboNum');
+  num.textContent = gs.combo + 'x';
+  if (gs.combo > 1) el.classList.add('active');
+  else el.classList.remove('active');
+}
+
+// ════════════════════════════════════════════════════
+//   SCREEN MANAGEMENT
+// ════════════════════════════════════════════════════
+const ALL_SCREENS = ['intro','lvlClear','gameOver','winScreen'];
+function showScreen(id) {
+  ALL_SCREENS.forEach(s => { const el = document.getElementById(s); if (el) el.classList.add('off'); });
+  const inGame = id === 'GAME';
+  canvas.style.display = inGame ? 'block' : 'none';
+  document.getElementById('hud').style.display = inGame ? 'block' : 'none';
+  if (!inGame) { const el = document.getElementById(id); if (el) el.classList.remove('off'); }
+}
+
+function doLevelClear() {
+  stopLoop();
+  const acc = gs.qs.length > 0 ? Math.round(gs.levelCorrect / gs.qs.length * 100) : 100;
+  const stars = acc >= 85 ? '★★★' : acc >= 50 ? '★★☆' : '★☆☆';
+  document.getElementById('lcOrg').textContent = `ZONE ${gs.zi + 1} - ${gs.zone.name.toUpperCase()}`;
+  document.getElementById('lcStars').textContent = stars;
+  document.getElementById('lcScore').textContent = `+${gs.levelScore.toLocaleString()} PTS`;
+  document.getElementById('lcIntel').textContent = `${gs.levelCorrect}/${gs.qs.length}`;
+  document.getElementById('lcAcc').textContent = acc + '%';
+  document.getElementById('lcStreak').textContent = gs.maxCombo + 'x';
+  showScreen('lvlClear');
+}
+
+function doGameOver() {
+  document.getElementById('goScore').textContent = `SCORE: ${gs.score.toLocaleString()}`;
+  showScreen('gameOver');
+}
+
+function doWin() {
+  const acc = gs.totalAnswered > 0 ? Math.round(gs.totalCorrect / gs.totalAnswered * 100) : 0;
+  document.getElementById('wScore').textContent = gs.score.toLocaleString();
+  document.getElementById('wAcc').textContent = acc + '%';
+  document.getElementById('wStreak').textContent = gs.maxCombo + 'x';
+  showScreen('winScreen');
+}
+
+function startGame() {
+  gs = { score: 0, health: 100, lives: 3, combo: 0, maxCombo: 0, totalCorrect: 0, totalAnswered: 0 };
+  buildZone(0);
+  showScreen('GAME');
+  updateHUD();
+  startLoop();
+}
+
+function nextZone() {
+  const nextZi = gs.zi + 1;
+  if (nextZi >= ZONES.length) { doWin(); return; }
+  const carry = { score: gs.score, health: Math.min(100, gs.health + 20), combo: gs.combo, maxCombo: gs.maxCombo, totalCorrect: gs.totalCorrect, totalAnswered: gs.totalAnswered };
+  buildZone(nextZi);
+  Object.assign(gs, carry);
+  showScreen('GAME');
+  updateHUD();
+  startLoop();
+}
+
+// ════════════════════════════════════════════════════
+//   EVENTS
+// ════════════════════════════════════════════════════
+document.getElementById('btnStart').onclick = startGame;
+document.getElementById('btnNext').onclick = nextZone;
+document.getElementById('btnRetry').onclick = startGame;
+document.getElementById('btnReplay').onclick = startGame;
+
+// Init
+showScreen('intro');
+</script>
+
+</body>
+</html>
